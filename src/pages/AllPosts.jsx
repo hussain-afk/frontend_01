@@ -23,7 +23,7 @@ function AllPosts() {
   const fetchPosts = async () => {
     setRefreshing(true)
     try {
-      const response = await fetch('http://localhost:3000/posts')
+      const response = await fetch('https://yt-backend-sheyrians-coding-school.vercel.app/posts')
       const data = await response.json()
       setPosts(data)
     } catch (error) {
@@ -37,7 +37,7 @@ function AllPosts() {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this post?')) return
     try {
-      const response = await fetch(`http://localhost:3000/delete-post/${id}`, {
+      const response = await fetch(`https://yt-backend-sheyrians-coding-school.vercel.app/delete-post/${id}`, {
         method: 'DELETE',
       })
       if (response.ok) {
@@ -50,7 +50,7 @@ function AllPosts() {
 
   const handleUpdate = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/update-post/${id}`, {
+      const response = await fetch(`https://yt-backend-sheyrians-coding-school.vercel.app/update-post/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ caption: editCaption }),
